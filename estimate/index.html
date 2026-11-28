@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Estimate · Deskless Consulting</title>
+<link rel="icon" type="image/svg+xml" href="https://desklessconsulting.com/assets/deskless-badge.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+<style>
+  :root{
+    --navy:#081833;--blue:#2F6BFF;--orange:#FF7A1A;--ink:#13213b;--dim:#4a5a76;--mute:#7a879c;
+    --paper:#fff;--bg:#eef1f6;--line:#d9dfe9;--soft:#f5f7fb;--ok:#127a45;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:860px;margin:24px auto 64px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  header.top{background:var(--navy);color:#f5f7fa;padding:26px clamp(18px,4vw,40px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+  .brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem}
+  .brand small{display:block;font-family:var(--mono);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.74rem;color:#9fb4d8;margin-top:4px}
+  .meta{font-family:var(--mono);font-size:.76rem;color:#9fb4d8;text-align:right;line-height:1.7}
+  .meta b{color:#f5f7fa;font-weight:500}
+  main{padding:clamp(20px,4vw,40px)}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+  h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;font-weight:800;margin-bottom:.8rem}
+  h2{font-size:1.15rem;font-weight:800;margin:2.2rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+  h3{font-size:1rem;font-weight:700}
+  p{margin-bottom:.8rem;max-width:68ch}
+  .intro{color:var(--dim);font-size:1.02rem}
+  .for{font-size:.92rem;color:var(--dim);margin-bottom:1.2rem}
+  .for b{color:var(--ink)}
+  ul.dots{margin:.2rem 0 .8rem 1.1rem}
+  ul.dots li{margin-bottom:.3rem;color:var(--dim);font-size:.93rem}
+  .group{margin-top:1.6rem}
+  .group-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:.4rem}
+  .group-head .site{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+  .group-note{font-size:.9rem;color:var(--dim);margin-bottom:.8rem}
+  .step{border:1px solid var(--line);border-radius:5px;margin-bottom:12px;background:var(--paper);transition:border-color .15s,box-shadow .15s}
+  .step.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,107,255,.15)}
+  .step label.pick{display:flex;gap:12px;padding:14px 16px;cursor:pointer;align-items:flex-start}
+  .step input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
+  .step .body{flex:1;min-width:0}
+  .step .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .step .sid{font-family:var(--mono);font-size:.74rem;color:var(--mute);margin-right:.4rem}
+  .price{font-family:var(--mono);font-weight:700;font-size:1.05rem;white-space:nowrap}
+  .price s{color:var(--mute);font-weight:400;font-size:.82rem;margin-right:.45rem}
+  .step .details{margin-top:.5rem}
+  .step .timing,.step .pay{font-size:.82rem;color:var(--mute);margin-top:.25rem}
+  .totals{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:16px 18px;margin-top:1rem;position:sticky;bottom:10px}
+  .totals .line{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.92rem;padding:.15rem 0}
+  .totals .line.big{font-size:1.15rem;font-weight:700;border-top:1px solid var(--line);margin-top:.35rem;padding-top:.5rem}
+  .totals .saved{color:var(--ok)}
+  .totals .none{font-size:.9rem;color:var(--dim)}
+  .cols{display:grid;grid-template-columns:1fr;gap:4px 28px}
+  @media(min-width:720px){.cols{grid-template-columns:1fr 1fr}}
+  .short li{margin-bottom:.45rem}
+  .accept{border:2px solid var(--navy);border-radius:6px;padding:clamp(16px,3vw,24px);margin-top:1rem}
+  .field{margin-bottom:.9rem}
+  .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:.3rem}
+  .field input[type=text]{width:100%;font:500 1rem var(--sans);padding:.7rem .75rem;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+  .field input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,107,255,.2)}
+  .check{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:var(--dim);margin-bottom:.6rem;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex:none}
+  .perm{margin:.6rem 0 1rem;padding:.8rem .9rem;background:var(--soft);border-radius:4px}
+  .perm .ptitle{font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:.45rem}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:.6rem}
+  .btn{display:inline-block;font:700 .98rem var(--sans);padding:.8rem 1.15rem;border-radius:4px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;cursor:pointer}
+  .btn.alt{background:#fff;color:var(--navy)}
+  .btn[aria-disabled=true]{opacity:.38;pointer-events:none}
+  .why{font-size:.84rem;color:var(--mute);margin-top:.6rem;min-height:1.2em}
+  .preview{font-family:var(--mono);font-size:.78rem;white-space:pre-wrap;background:var(--soft);border:1px dashed var(--line);border-radius:4px;padding:.8rem;margin-top:.8rem;color:var(--dim);display:none}
+  .fp{font-family:var(--mono);font-size:.78rem;color:var(--mute);margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1rem;line-height:1.8}
+  .fp b{color:var(--ink);font-weight:700}
+  .fp .ok{color:var(--ok)}
+  .paper{display:none}
+  .err{padding:40px;text-align:center;color:var(--dim)}
+  a{color:var(--blue)}
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff}
+    .sheet{border:0;margin:0;max-width:none}
+    header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .totals{position:static}
+    .btns,.why,.preview,.no-print,.field,.accept>.check{display:none!important}
+    .step{break-inside:avoid}
+    .paper{display:block;margin-top:1rem}
+    .paper .sig{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:2.4rem}
+    .paper .sig div{border-top:1px solid #000;padding-top:4px;font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"><div class="err" id="status">Loading estimate…</div></div>
+
+<script>
+/* Deskless estimate viewer.
+   The estimate travels inside the link (#e1.<payload>) or, in a saved copy, in window.ESTIMATE_PAYLOAD.
+   Nothing about a client is stored on this server. The fingerprint is the first 8 hex of SHA-256 over
+   the exact estimate bytes, so Dan's records (tools/estimate.py) and this page agree on which version was accepted. */
+(function(){
+  var DAN_EMAIL = "dan@desklessconsulting.com", DAN_SMS = "+19703029907";
+  var TERMS_URL = "https://desklessconsulting.com/terms/";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var usd = function(n){ return "$" + Math.round(n).toLocaleString("en-US"); };
+  var fail = function(msg){ $("#sheet").innerHTML = '<div class="err">' + msg + '<br><br>Questions: <a href="mailto:' + DAN_EMAIL + '">' + DAN_EMAIL + '</a> · 970-302-9907</div>'; };
+
+  function b64urlBytes(s){
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function inflate(bytes){
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function fingerprint(bytes){
+    if (!(window.crypto && crypto.subtle)) return null;
+    var h = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(h.slice(0, 4)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("").toUpperCase();
+  }
+
+  async function load(){
+    var payload = window.ESTIMATE_PAYLOAD || "", claimed = window.ESTIMATE_FP || "";
+    var m = location.hash.match(/^#e1\.([0-9A-Fa-f]{8})\.([A-Za-z0-9_-]+)$/);
+    var k = location.hash.match(/^#k1\.([0-9A-Fa-f]{8})\.([0-9a-f]{10})\.([A-Za-z0-9_-]{22})$/);
+    var bytes;
+    if (!payload && k){
+      // Short link: encrypted estimate in d/<file>.bin; the key is only in this link's #fragment, which browsers never send to the server.
+      claimed = k[1].toUpperCase();
+      try {
+        var res = await fetch("d/" + k[2] + ".bin", {cache: "no-store"});
+        if (!res.ok) return fail("This estimate has been withdrawn or replaced. Ask Dan for the current link.");
+        var blob = new Uint8Array(await res.arrayBuffer());
+        var key = await crypto.subtle.importKey("raw", b64urlBytes(k[3]), "AES-GCM", false, ["decrypt"]);
+        var plain = new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: blob.slice(0, 12)}, key, blob.slice(12)));
+        bytes = await inflate(plain);
+      } catch (e) { return fail("This estimate link looks damaged (it may have been cut short when copied). Ask Dan to resend it."); }
+    } else {
+      if (!payload && m){ claimed = m[1].toUpperCase(); payload = m[2]; }
+      if (!payload) return fail("This page shows an estimate from Deskless Consulting, and this link doesn't contain one. It may have been cut short when it was copied.");
+      try { bytes = await inflate(b64urlBytes(payload)); }
+      catch (e) { return fail("This estimate link looks damaged (it may have been cut short when copied). Ask Dan to resend it."); }
+    }
+    var est = JSON.parse(new TextDecoder().decode(bytes));
+    var fp = await fingerprint(bytes);
+    render(est, fp || claimed, fp ? (fp === claimed ? "verified" : "mismatch") : "unchecked");
+  }
+
+  function depositOf(est, step){
+    var pay = est.payment || {}, thr = pay.deposit_threshold == null ? 500 : pay.deposit_threshold, pct = pay.deposit_pct == null ? 50 : pay.deposit_pct;
+    if (step.deposit != null) return step.deposit;
+    return step.price >= thr ? Math.round(step.price * pct / 100) : 0;
+  }
+
+  function render(est, fp, fpState){
+    document.title = "Estimate " + est.id + " · " + (est.title || "Deskless Consulting");
+    var from = est.from || {};
+    var h = [];
+    h.push('<header class="top"><div class="brand">Deskless Consulting<small>' + esc(from.legal || "BTF4E LLC, doing business as Deskless Consulting") + '</small></div>');
+    h.push('<div class="meta">Estimate <b>' + esc(est.id) + '</b> · revision <b>' + esc(est.rev) + '</b><br>Issued <b>' + esc(est.issued) + '</b> · valid until <b>' + esc(est.valid_until) + '</b></div></header><main>');
+    h.push('<div class="eyebrow">Estimate</div><h1>' + esc(est.title) + '</h1>');
+    var c = est.client || {};
+    h.push('<p class="for">Prepared for <b>' + esc(c.name) + '</b>' + (c.org ? ', ' + esc(c.org) : '') + ' by <b>' + esc(from.person || "Dan Bonomo") + '</b></p>');
+    (est.intro || []).forEach(function(p){ h.push('<p class="intro">' + esc(p) + '</p>'); });
+
+    h.push('<h2>Pick the steps you want</h2><p class="intro" style="font-size:.93rem">Each step is a fixed price and stands on its own. Tick the ones you want; the total updates below.</p>');
+    est.groups.forEach(function(g){
+      var list = 0, price = 0; g.steps.forEach(function(s){ list += s.list || s.price; price += s.price; });
+      h.push('<div class="group"><div class="group-head"><h3>' + esc(g.name) + '</h3><span class="site">' + esc(g.site || "") + (g.steps.length > 1 ? ' · all steps ' + usd(price) : '') + '</span></div>');
+      if (g.note) h.push('<p class="group-note">' + esc(g.note) + '</p>');
+      g.steps.forEach(function(s){
+        var dep = depositOf(est, s);
+        h.push('<div class="step" data-id="' + esc(s.id) + '"><label class="pick"><input type="checkbox" value="' + esc(s.id) + '"' + (s.preselect ? ' checked' : '') + '><div class="body">');
+        h.push('<div class="row"><h3><span class="sid">' + esc(s.id) + '</span>' + esc(s.title) + '</h3><span class="price">' + (s.list && s.list > s.price ? '<s>' + usd(s.list) + '</s>' : '') + usd(s.price) + '</span></div>');
+        h.push('<div class="details"><ul class="dots">' + (s.includes || []).map(function(i){ return '<li>' + esc(i) + '</li>'; }).join("") + '</ul></div>');
+        if (s.timing) h.push('<div class="timing">Timing: ' + esc(s.timing) + '</div>');
+        h.push('<div class="pay">Payment: ' + (dep ? usd(dep) + ' to start, ' + usd(s.price - dep) + ' on delivery' : 'in full on delivery') + (g.bill_to ? ' · billed to ' + esc(g.bill_to) : '') + '</div>');
+        h.push('</div></label></div>');
+      });
+      h.push('</div>');
+    });
+    h.push('<div class="totals" id="totals"></div>');
+
+    if ((est.assumptions || []).length || (est.needs || []).length){
+      h.push('<h2>What the prices assume</h2><div class="cols">');
+      if ((est.assumptions || []).length) h.push('<div><ul class="dots">' + est.assumptions.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join("") + '</ul></div>');
+      if ((est.needs || []).length) h.push('<div><p style="font-weight:700;font-size:.9rem;margin-bottom:.3rem">What I need from you</p><ul class="dots">' + est.needs.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join("") + '</ul></div>');
+      h.push('</div>');
+    }
+    if ((est.not_included || []).length){
+      h.push('<h2>Not in these prices</h2><ul class="dots">' + est.not_included.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join("") + '</ul>');
+    }
+
+    var pay = est.payment || {};
+    h.push('<h2>The short version of the terms</h2><ul class="dots short">');
+    ["Fixed price per step. You pay the step price, not hourly, and nothing extra without your written OK.",
+     "Steps of " + usd(pay.deposit_threshold == null ? 500 : pay.deposit_threshold) + " or more: half to start, half on delivery. Smaller steps: paid in full on delivery. Invoices are due in 14 days." + (pay.methods ? " Pay by " + pay.methods + "." : ""),
+     "Work happens in your accounts, and they stay yours. Your site gets a full backup before the first change.",
+     "You get 7 days to look over each step, and one round of fixes is included. Anything I built that breaks within 30 days, I fix free.",
+     "When a step is paid, you own the work.",
+     "Either of us can stop at any time. You pay a fair share for what's done, and you keep it.",
+     "I use AI tools to work faster, and a person checks everything. Your passwords and your customers' details don't go into them."
+    ].forEach(function(t){ h.push('<li>' + esc(t) + '</li>'); });
+    h.push('</ul><p style="font-size:.9rem">Full terms: <a href="' + TERMS_URL + esc(est.terms || "v1") + '/" target="_blank" rel="noopener">Deskless Terms of Work, ' + esc(est.terms || "v1") + '</a>. This estimate and those terms are the whole agreement.</p>');
+
+    h.push('<h2>Accept</h2><div class="accept">');
+    h.push('<div class="field"><label for="nm">Your full name</label><input type="text" id="nm" autocomplete="name" placeholder="' + esc(c.name || "") + '"></div>');
+    h.push('<div class="field"><label for="rl">Business and title (optional)</label><input type="text" id="rl" autocomplete="organization-title" placeholder="Owner, ' + esc(c.org || "") + '"></div>');
+    if ((est.permissions || []).length){
+      h.push('<div class="perm"><div class="ptitle">' + esc(est.permissions_title || "Optional") + '</div>');
+      est.permissions.forEach(function(p){ h.push('<label class="check"><input type="checkbox" class="pm" value="' + esc(p.id) + '" data-label="' + esc(p.short || p.label) + '"><span>' + esc(p.label) + '</span></label>'); });
+      h.push('</div>');
+    }
+    h.push('<label class="check"><input type="checkbox" id="agree"><span>I accept the steps I ticked above, on this estimate and the Deskless Terms of Work ' + esc(est.terms || "v1") + '.</span></label>');
+    h.push('<div class="btns"><a class="btn" id="byText" href="#">Accept by text</a><a class="btn alt" id="byEmail" href="#">Accept by email</a><a class="btn alt" id="ask" href="mailto:' + DAN_EMAIL + '?subject=' + encodeURIComponent("Question on estimate " + est.id) + '">Ask a question</a><a class="btn alt" href="#" id="print">Print or save PDF</a></div>');
+    h.push('<div class="why" id="why"></div><div class="preview" id="preview"></div>');
+    h.push('<div class="paper"><p style="font-size:.9rem">Prefer paper? Circle the steps you accept, sign, and text or email a photo to Dan.</p><div class="sig"><div>Signature</div><div>Date</div></div><div class="sig"><div>Printed name and title</div><div>Steps accepted</div></div></div>');
+    h.push('</div>');
+
+    var stateTxt = fpState === "verified" ? '<span class="ok">✓ matches this page</span>' : fpState === "mismatch" ? 'does not match the link; ask Dan to resend' : '';
+    h.push('<div class="fp">Fingerprint <b>' + esc(fp) + '</b> ' + stateTxt + '<br>Issued by ' + esc(from.signature || "BTF4E LLC, by Daniel Bonomo, Member") + '<br>' + esc(from.email || DAN_EMAIL) + ' · ' + esc(from.phone || "970-302-9907") + ' · desklessconsulting.com</div>');
+    h.push('</main>');
+    $("#sheet").innerHTML = h.join("");
+    wire(est, fp);
+  }
+
+  function wire(est, fp){
+    var steps = {}; est.groups.forEach(function(g){ g.steps.forEach(function(s){ steps[s.id] = {s:s, g:g}; }); });
+    var boxes = Array.from(document.querySelectorAll(".step input[type=checkbox]"));
+    var nm = $("#nm"), rl = $("#rl"), agree = $("#agree");
+
+    function selected(){ return boxes.filter(function(b){ return b.checked; }).map(function(b){ return steps[b.value]; }); }
+    function message(){
+      var sel = selected(), total = 0, start = 0, today = new Date();
+      var d = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      var lines = ["I accept Deskless estimate " + est.id + " rev " + est.rev + " (fingerprint " + fp + ").", "", "Steps:"];
+      sel.forEach(function(x){ var dep = depositOf(est, x.s); total += x.s.price; start += dep; lines.push("- " + x.s.id + " " + x.g.name + ": " + x.s.title + " (" + usd(x.s.price) + ")"); });
+      lines.push("", "Total " + usd(total) + (start ? ", " + usd(start) + " due to start." : ", all due on delivery."));
+      var perms = Array.from(document.querySelectorAll(".pm")).filter(function(p){ return p.checked; }).map(function(p){ return p.dataset.label; });
+      if (perms.length) lines.push("OK: " + perms.join("; ") + ".");
+      lines.push("I agree to the Deskless Terms of Work " + (est.terms || "v1") + ".", "", "Signed: " + nm.value.trim() + (rl.value.trim() ? ", " + rl.value.trim() : "") + ", " + d);
+      return lines.join("\n");
+    }
+    function update(){
+      var sel = selected(), total = 0, list = 0, start = 0;
+      boxes.forEach(function(b){ b.closest(".step").classList.toggle("on", b.checked); });
+      sel.forEach(function(x){ total += x.s.price; list += (x.s.list || x.s.price); start += depositOf(est, x.s); });
+      var t = $("#totals");
+      if (!sel.length) t.innerHTML = '<div class="none">No steps ticked yet. Tick a step above to see your total.</div>';
+      else t.innerHTML = '<div class="line"><span>' + sel.length + ' step' + (sel.length > 1 ? 's' : '') + ' (' + sel.map(function(x){ return x.s.id; }).join(", ") + ')</span><span>' + usd(total) + '</span></div>' +
+        (list > total ? '<div class="line saved"><span>Founding-client discount</span><span>−' + usd(list - total) + '</span></div>' : '') +
+        '<div class="line"><span>Due to start</span><span>' + usd(start) + '</span></div><div class="line"><span>Due on delivery</span><span>' + usd(total - start) + '</span></div>' +
+        '<div class="line big"><span>Total</span><span>' + usd(total) + '</span></div>';
+      var why = !sel.length ? "Tick at least one step." : !nm.value.trim() ? "Type your full name." : !agree.checked ? "Tick the box to accept the terms." : "";
+      $("#why").textContent = why || "This opens your texting or email app with the acceptance written out. Press send, and that's your signature.";
+      var ready = !why, msg = ready ? message() : "";
+      [["#byText", "sms:" + DAN_SMS + "?&body=" + encodeURIComponent(msg)], ["#byEmail", "mailto:" + DAN_EMAIL + "?subject=" + encodeURIComponent("Accepted: estimate " + est.id + " rev " + est.rev) + "&body=" + encodeURIComponent(msg)]].forEach(function(p){
+        var a = $(p[0]); a.setAttribute("aria-disabled", ready ? "false" : "true"); a.href = ready ? p[1] : "#";
+      });
+      var pv = $("#preview"); pv.style.display = ready ? "block" : "none"; pv.textContent = msg;
+    }
+    document.addEventListener("input", update); document.addEventListener("change", update);
+    $("#print").addEventListener("click", function(e){ e.preventDefault(); window.print(); });
+    update();
+  }
+
+  load().catch(function(e){ fail("This estimate couldn't be opened in this browser (" + esc(e.message) + "). Try another browser, or ask Dan for a PDF."); });
+})();
+</script>
+</body>
+</html>
